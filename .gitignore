@@ -15,8 +15,17 @@ backend/build/
 .env
 .env.*
 !.env.example
+!.env.*.example
+
+# Allow example environment files
+!.env.example
+
+# Frontend
 frontend/.env*
 !frontend/.env.example
+!frontend/.env.local.example
+
+# Backend
 backend/.env*
 !backend/.env.example
 
