@@ -62,3 +62,31 @@ export const uploadRab = (req, res, next) => {
         next();
     });
 };
+
+// Middleware upload proposal
+export const uploadProposal = (req, res, next) => {
+    upload.single("proposal")(req, res, (error) => {
+        if (error instanceof multer.MulterError) {
+            if (error.code === "LIMIT_FILE_SIZE") {
+                return res.status(413).json({
+                    success: false,
+                    message: "Ukuran file maksimal 20 MB.",
+                });
+            }
+
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            });
+        }
+
+        if (error) {
+            return res.status(400).json({
+                success: false,
+                message: error.message,
+            });
+        }
+
+        next();
+    });
+};

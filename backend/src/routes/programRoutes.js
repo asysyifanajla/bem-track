@@ -1,3 +1,4 @@
+
 import express from "express";
 
 import {
@@ -5,11 +6,19 @@ import {
     getProgramById,
     createProgram,
     verifyRab,
+    uploadProgramProposal,
+    replaceRab,
+    verifyProposal,
+    verifyFinalProgram,
 } from "../controllers/programController.js";
 
 import { verifyToken } from "../middleware/authMiddleware.js";
 import { authorizeRoles } from "../middleware/roleMiddleware.js";
-import { uploadRab } from "../middleware/uploadMiddleware.js";
+
+import {
+    uploadRab,
+    uploadProposal,
+} from "../middleware/uploadMiddleware.js";
 
 const router = express.Router();
 
@@ -24,6 +33,24 @@ router.patch(
     verifyRab
 );
 
+// Mengganti RAB setelah diminta revisi Bendum
+router.patch(
+    "/:id/rab",
+    verifyToken,
+    authorizeRoles("departemen", "sekum"),
+    uploadRab,
+    replaceRab
+);
+
+// Upload proposal setelah RAB disetujui
+router.patch(
+    "/:id/proposal",
+    verifyToken,
+    authorizeRoles("departemen", "sekum"),
+    uploadProposal,
+    uploadProgramProposal
+);
+
 // Melihat detail proker
 router.get("/:id", verifyToken, getProgramById);
 
@@ -31,9 +58,24 @@ router.get("/:id", verifyToken, getProgramById);
 router.post(
     "/",
     verifyToken,
-    authorizeRoles("departemen", "sekum"),
+    authorizeRoles("departemen", "sekum", "gub_wagub"),
     uploadRab,
     createProgram
 );
 
+// Verifikasi proposal oleh Sekum
+router.patch(
+    "/:id/verify-proposal",
+    verifyToken,
+    authorizeRoles("sekum"),
+    verifyProposal
+);
+
+// Verifikasi akhir oleh Gub/Wagub
+router.patch(
+    "/:id/verify-final",
+    verifyToken,
+    authorizeRoles("gub_wagub"),
+    verifyFinalProgram
+);
 export default router;
