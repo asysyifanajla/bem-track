@@ -2,6 +2,7 @@
 import db from "../config/database.js";
 import supabase from "../config/supabase.js";
 import { randomUUID } from "node:crypto";
+import { predictProgramCategory } from "../services/mlService.js";
 
 // Nama bucket Supabase
 const bucketName = process.env.SUPABASE_BUCKET;
@@ -344,6 +345,21 @@ export const createProgram = async (req, res) => {
 
         const programId = randomUUID();
 
+        // Prediksi kategori proker menggunakan IndoBERT
+        let predictedTags = [];
+
+        try {
+            predictedTags = await predictProgramCategory(
+                title.trim(),
+                description.trim()
+            );
+
+            console.log("Hasil prediksi kategori:", predictedTags);
+
+        } catch (mlError) {
+            console.error("ML Service tidak tersedia:", mlError.message);
+        }
+
         uploadedFilePath =
             `programs/${programId}/rab.${fileExtension}`;
 
@@ -452,6 +468,25 @@ export const createProgram = async (req, res) => {
              WHERE id = $2`,
             [uploadedFilePath, programId]
         );
+
+        // Menyimpan hasil prediksi IndoBERT sebagai auto-tag
+        for (const tag of predictedTags) {
+            await client.query(
+                `INSERT INTO program_tags (
+                    program_id,
+                    category_name,
+                    confidence_score,
+                    is_auto_tagged
+                )
+                VALUES ($1, $2, $3, $4)`,
+                [
+                    programId,
+                    tag.category_name,
+                    tag.confidence_score,
+                    tag.is_auto_tagged,
+                ]
+            );
+        }
 
         await client.query("COMMIT");
 

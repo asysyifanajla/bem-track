@@ -1,3 +1,4 @@
+
 export type UserRole =
   | 'GUBERNUR'
   | 'SEKRETARIS_UMUM'
@@ -22,9 +23,10 @@ export interface User {
   name: string;
   email: string;
   role: UserRole;
+  department_id?: string | null;
   departemen?: string;
   avatarUrl?: string;
-  createdAt: string;
+  createdAt?: string;
 }
 
 export interface AuthState {
@@ -39,7 +41,32 @@ export interface LoginCredentials {
   password: string;
 }
 
+export interface BackendUser {
+  id: string;
+  full_name: string;
+  email: string;
+  role: 'gub_wagub' | 'sekum' | 'bendum' | 'departemen';
+  department_id: string | null;
+}
+
 export interface LoginResponse {
+  success: boolean;
+  message: string;
   token: string;
-  user: User;
+  user: BackendUser;
+}
+
+export interface Department {
+  id: string;
+  name: string;
+  code: string;
+  description: string | null;
+  created_at: string;
+}
+
+export interface DepartmentsResponse {
+  success: boolean;
+  message: string;
+  total: number;
+  departments: Department[];
 }

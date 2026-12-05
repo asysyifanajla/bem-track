@@ -1,50 +1,50 @@
+
 'use client';
 
 import { useSyncExternalStore } from 'react';
-import { DEMO_USERS } from '@/lib/mockData';
-import { UserRole } from '@/types/auth';
+import { User } from '@/types/auth';
 
-export interface StoredUser {
-  id: string;
-  name: string;
-  email: string;
-  role: UserRole | string;
-  departemen?: string;
-}
+export interface StoredUser extends User { }
 
-const defaultUser: StoredUser = DEMO_USERS[0] as unknown as StoredUser;
+const USER_KEY = 'bem_track_user';
 
 function subscribe(callback: () => void) {
-  if (typeof window === 'undefined') return () => {};
+  if (typeof window === 'undefined') return () => { };
+
   window.addEventListener('storage', callback);
   window.addEventListener('bem_track_user_changed', callback);
+
   return () => {
     window.removeEventListener('storage', callback);
     window.removeEventListener('bem_track_user_changed', callback);
   };
 }
 
-let cachedRaw: string | null = null;
-let cachedUser: StoredUser = defaultUser;
+let cachedRaw: string | null | undefined = undefined;
+let cachedUser: StoredUser | null = null;
 
-function getSnapshot(): StoredUser {
-  if (typeof window === 'undefined') return defaultUser;
+function getSnapshot(): StoredUser | null {
+  if (typeof window === 'undefined') return null;
+
   try {
-    const raw = localStorage.getItem('bem_track_user');
+    const raw = localStorage.getItem(USER_KEY);
+
     if (raw !== cachedRaw) {
       cachedRaw = raw;
-      cachedUser = raw ? JSON.parse(raw) : defaultUser;
+      cachedUser = raw ? JSON.parse(raw) as StoredUser : null;
     }
   } catch {
-    cachedUser = defaultUser;
+    cachedRaw = null;
+    cachedUser = null;
   }
+
   return cachedUser;
 }
 
-function getServerSnapshot(): StoredUser {
-  return defaultUser;
+function getServerSnapshot(): StoredUser | null {
+  return null;
 }
 
-export function useCurrentUser(): StoredUser {
+export function useCurrentUser(): StoredUser | null {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

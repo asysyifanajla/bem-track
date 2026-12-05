@@ -48,7 +48,7 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
   // 3. Program description
   const [description, setDescription] = useState(
     initialData?.description ||
-      'Pelatihan pembuatan dan penyuntingan video profil organisasi BEM untuk meningkatkan kemampuan anggota dalam bidang publikasi.'
+    'Pelatihan pembuatan dan penyuntingan video profil organisasi BEM untuk meningkatkan kemampuan anggota dalam bidang publikasi.'
   );
 
   // 4. Program implementation date or schedule
@@ -62,17 +62,21 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
     initialData?.location || 'Lab Multimedia Lantai 3 Gedung J FKI UMS'
   );
 
+
   // Categories (5 thesis categories)
   const [selectedCategories, setSelectedCategories] = useState<ProgramCategory[]>(
     initialData?.categories && initialData.categories.length > 0
       ? initialData.categories
-      : ['MEDIA_INFORMATION_PUBLICATION', 'EDUCATION_TRAINING_CAREER']
+      : [
+        'Media, Information & Publication',
+        'Education, Training & Career',
+      ]
   );
 
   // 5. Proposal document upload (Contains activity proposal & integrated RAB)
   const [proposalFileName, setProposalFileName] = useState<string>(
     initialData?.proposalFileName ||
-      (initialData?.proposalFileUrl ? 'Proposal_Kegiatan_Lengkap_dan_RAB.pdf' : 'Proposal_Company_Profile_Training.pdf')
+    (initialData?.proposalFileUrl ? 'Proposal_Kegiatan_Lengkap_dan_RAB.pdf' : 'Proposal_Company_Profile_Training.pdf')
   );
   const [proposalFileSize, setProposalFileSize] = useState<number>(
     initialData?.proposalFileSize || 2450000
@@ -393,11 +397,10 @@ export default function ProgramForm({ initialData, isEdit = false }: ProgramForm
                       key={cat.value}
                       type="button"
                       onClick={() => toggleCategory(cat.value as ProgramCategory)}
-                      className={`text-xs px-3.5 py-2 rounded-2xl border transition-all cursor-pointer flex items-center gap-1.5 ${
-                        isSelected
-                          ? 'bg-[#4E1724] text-white border-[#4E1724] shadow-xs font-medium'
-                          : 'bg-[#FAF7F5] text-[#22161A] border-[#EFE8E2] hover:bg-[#F2ECE4]'
-                      }`}
+                      className={`text-xs px-3.5 py-2 rounded-2xl border transition-all cursor-pointer flex items-center gap-1.5 ${isSelected
+                        ? 'bg-[#4E1724] text-white border-[#4E1724] shadow-xs font-medium'
+                        : 'bg-[#FAF7F5] text-[#22161A] border-[#EFE8E2] hover:bg-[#F2ECE4]'
+                        }`}
                     >
                       {isSelected && <CheckCircle2 className="w-3.5 h-3.5" />}
                       <span>{cat.label}</span>

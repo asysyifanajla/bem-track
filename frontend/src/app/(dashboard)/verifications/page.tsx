@@ -216,7 +216,10 @@ export default function VerificationsPage() {
     const dept = item.departemen?.split(' ')[0] || '';
     const cats = item.categories || [];
 
-    if (dept === 'KONEKS' || cats.includes('COMMUNITY_SERVICE_RELATIONS')) {
+    if (
+      dept === 'KONEKS' ||
+      cats.includes('Social, Community Service & External Relations')
+    ) {
       return <Users className="w-5 h-5 text-[#4E1724]" />;
     }
     if (dept === 'ADVO') {
@@ -262,19 +265,17 @@ export default function VerificationsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('ALL')}
-          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
-            activeTab === 'ALL'
+          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${activeTab === 'ALL'
               ? 'bg-[#4E1724] text-white shadow-xs'
               : 'bg-white border border-[#EFE8E2] text-[#4D3F43] hover:bg-[#FAF7F5]'
-          }`}
+            }`}
         >
           <span>Semua</span>
           <span
-            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-              activeTab === 'ALL'
+            className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${activeTab === 'ALL'
                 ? 'bg-white text-[#4E1724]'
                 : 'bg-[#F2ECE7] text-[#4E1724]'
-            }`}
+              }`}
           >
             {allCount}
           </span>
@@ -284,20 +285,18 @@ export default function VerificationsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('PENDING')}
-          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
-            activeTab === 'PENDING'
+          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${activeTab === 'PENDING'
               ? 'bg-[#4E1724] text-white shadow-xs'
               : 'bg-white border border-[#EFE8E2] text-[#4D3F43] hover:bg-[#FAF7F5]'
-          }`}
+            }`}
         >
           <span>Perlu Tindakan Saya</span>
           {pendingCount > 0 && (
             <span
-              className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                activeTab === 'PENDING'
+              className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${activeTab === 'PENDING'
                   ? 'bg-white text-[#4E1724]'
                   : 'bg-[#FAF0F3] text-[#4E1724] border border-[#4E1724]/20'
-              }`}
+                }`}
             >
               {pendingCount}
             </span>
@@ -308,11 +307,10 @@ export default function VerificationsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('IN_PROGRESS')}
-          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
-            activeTab === 'IN_PROGRESS'
+          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${activeTab === 'IN_PROGRESS'
               ? 'bg-[#4E1724] text-white shadow-xs'
               : 'bg-white border border-[#EFE8E2] text-[#4D3F43] hover:bg-[#FAF7F5]'
-          }`}
+            }`}
         >
           <span>Sedang Ditinjau</span>
         </button>
@@ -321,11 +319,10 @@ export default function VerificationsPage() {
         <button
           type="button"
           onClick={() => setActiveTab('APPROVED')}
-          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${
-            activeTab === 'APPROVED'
+          className={`px-4 sm:px-5 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer inline-flex items-center gap-2 ${activeTab === 'APPROVED'
               ? 'bg-[#4E1724] text-white shadow-xs'
               : 'bg-white border border-[#EFE8E2] text-[#4D3F43] hover:bg-[#FAF7F5]'
-          }`}
+            }`}
         >
           <span>Disetujui</span>
         </button>
@@ -366,9 +363,8 @@ export default function VerificationsPage() {
               <span>{STAGE_OPTIONS.find((opt) => opt.value === stageFilter)?.label || 'Semua tahap'}</span>
             </span>
             <ChevronDown
-              className={`w-3.5 h-3.5 text-[#756C69] transition-transform ${
-                stageDropdownOpen ? 'rotate-180' : ''
-              }`}
+              className={`w-3.5 h-3.5 text-[#756C69] transition-transform ${stageDropdownOpen ? 'rotate-180' : ''
+                }`}
             />
           </button>
 
@@ -388,11 +384,10 @@ export default function VerificationsPage() {
                       setStageFilter(opt.value);
                       setStageDropdownOpen(false);
                     }}
-                    className={`w-full text-left px-4 py-2.5 hover:bg-[#FAF7F5] transition-colors flex items-center justify-between cursor-pointer ${
-                      stageFilter === opt.value
+                    className={`w-full text-left px-4 py-2.5 hover:bg-[#FAF7F5] transition-colors flex items-center justify-between cursor-pointer ${stageFilter === opt.value
                         ? 'bg-[#FAF0F3] text-[#4E1724] font-semibold'
                         : 'text-[#4D3F43]'
-                    }`}
+                      }`}
                   >
                     <span>{opt.label}</span>
                     {stageFilter === opt.value && (

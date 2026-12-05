@@ -41,39 +41,41 @@ export const EXECUTING_DEPARTMENTS = [
   },
 ] as const;
 
-// Five IndoBERT Multi-Label Classification Categories from Thesis Proposal
+
+// Five official IndoBERT Multi-Label Classification Categories
 export const PROGRAM_CATEGORIES = [
   {
-    value: 'ORGANIZATIONAL_DEVELOPMENT',
+    value: 'Organizational Development & Cadreization',
     label: 'Organizational Development & Cadreization',
     shortLabel: 'Pengembangan Organisasi & Kaderisasi',
     color: 'amber',
   },
   {
-    value: 'EDUCATION_TRAINING_CAREER',
+    value: 'Education, Training & Career',
     label: 'Education, Training & Career',
     shortLabel: 'Pendidikan, Pelatihan & Karir',
     color: 'indigo',
   },
   {
-    value: 'COMMUNITY_SERVICE_RELATIONS',
+    value: 'Social, Community Service & External Relations',
     label: 'Social, Community Service & External Relations',
     shortLabel: 'Sosial & Relasi Eksternal',
     color: 'emerald',
   },
   {
-    value: 'MEDIA_INFORMATION_PUBLICATION',
+    value: 'Media, Information & Publication',
     label: 'Media, Information & Publication',
     shortLabel: 'Media, Informasi & Publikasi',
     color: 'rose',
   },
   {
-    value: 'ADMINISTRATION_FINANCE',
+    value: 'Strategic Administration & Finance',
     label: 'Strategic Administration & Finance',
     shortLabel: 'Administrasi Strategis & Keuangan',
     color: 'blue',
   },
 ] as const;
+
 
 export const STATUS_CONFIG = {
   DRAFT: {

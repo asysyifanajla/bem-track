@@ -46,3 +46,8 @@ yarn-error.log*
 # TypeScript
 *.tsbuildinfo
 frontend/next-env.d.ts
+
+# Python ML Service
+ml-service/venv/
+ml-service/__pycache__/
+ml-service/**/*.pyc

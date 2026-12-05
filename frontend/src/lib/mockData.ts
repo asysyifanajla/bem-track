@@ -95,10 +95,10 @@ export const INITIAL_PROGRAMS: Program[] = [
     endDate: '2026-11-16',
     location: 'Lab Multimedia Lantai 3 Gedung J FKI UMS',
     status: 'BENDUM_REVIEW',
-    categories: ['MEDIA_INFORMATION_PUBLICATION', 'EDUCATION_TRAINING_CAREER'],
+    categories: ['Media, Information & Publication', 'Education, Training & Career'],
     indobertTags: [
-      { label: 'Media, Information & Publication', category: 'MEDIA_INFORMATION_PUBLICATION', confidence: 0.92 },
-      { label: 'Education, Training & Career', category: 'EDUCATION_TRAINING_CAREER', confidence: 0.85 },
+      { label: 'Media, Information & Publication', category: 'Media, Information & Publication', confidence: 0.92 },
+      { label: 'Education, Training & Career', category: 'Education, Training & Career', confidence: 0.85 },
     ],
     budgetItems: [
       { id: 'b-1', description: 'Honorarium Pemateri Videografi Profesional', quantity: 2, unitPrice: 750000, total: 1500000 },
@@ -128,10 +128,10 @@ export const INITIAL_PROGRAMS: Program[] = [
     endDate: '2026-11-29',
     location: 'Auditorium Moh. Djazman Kampus 1 UMS',
     status: 'SEKUM_REVIEW',
-    categories: ['EDUCATION_TRAINING_CAREER', 'COMMUNITY_SERVICE_RELATIONS'],
+    categories: ['Education, Training & Career', 'Social, Community Service & External Relations'],
     indobertTags: [
-      { label: 'Education, Training & Career', category: 'EDUCATION_TRAINING_CAREER', confidence: 0.94 },
-      { label: 'Social, Community Service & External Relations', category: 'COMMUNITY_SERVICE_RELATIONS', confidence: 0.82 },
+      { label: 'Education, Training & Career', category: 'Education, Training & Career', confidence: 0.94 },
+      { label: 'Social, Community Service & External Relations', category: 'Social, Community Service & External Relations', confidence: 0.82 },
     ],
     budgetItems: [
       { id: 'b-4', description: 'Honorarium Mentor Bisnis Startup (2 Sesi)', quantity: 2, unitPrice: 1000000, total: 2000000 },
@@ -170,10 +170,10 @@ export const INITIAL_PROGRAMS: Program[] = [
     plannedDate: '2026-12-05',
     location: 'Gedung Seminar Pascasarjana Kampus 2 UMS',
     status: 'GUBERNUR_REVIEW',
-    categories: ['EDUCATION_TRAINING_CAREER', 'ORGANIZATIONAL_DEVELOPMENT'],
+    categories: ['Education, Training & Career', 'Organizational Development & Cadreization'],
     indobertTags: [
-      { label: 'Education, Training & Career', category: 'EDUCATION_TRAINING_CAREER', confidence: 0.95 },
-      { label: 'Organizational Development & Cadreization', category: 'ORGANIZATIONAL_DEVELOPMENT', confidence: 0.78 },
+      { label: 'Education, Training & Career', category: 'Education, Training & Career', confidence: 0.95 },
+      { label: 'Organizational Development & Cadreization', category: 'Organizational Development & Cadreization', confidence: 0.78 },
     ],
     budgetItems: [
       { id: 'b-7', description: 'Sewa Gedung & Sound System Profesional', quantity: 1, unitPrice: 2500000, total: 2500000 },
@@ -223,10 +223,10 @@ export const INITIAL_PROGRAMS: Program[] = [
     endDate: '2026-12-20',
     location: 'Balai Desa Pengkol, Karanggede, Boyolali',
     status: 'APPROVED',
-    categories: ['COMMUNITY_SERVICE_RELATIONS', 'ORGANIZATIONAL_DEVELOPMENT'],
+    categories: ['Social, Community Service & External Relations', 'Organizational Development & Cadreization'],
     indobertTags: [
-      { label: 'Social, Community Service & External Relations', category: 'COMMUNITY_SERVICE_RELATIONS', confidence: 0.96 },
-      { label: 'Organizational Development & Cadreization', category: 'ORGANIZATIONAL_DEVELOPMENT', confidence: 0.81 },
+      { label: 'Social, Community Service & External Relations', category: 'Social, Community Service & External Relations', confidence: 0.96 },
+      { label: 'Organizational Development & Cadreization', category: 'Organizational Development & Cadreization', confidence: 0.81 },
     ],
     budgetItems: [
       { id: 'b-11', description: 'Paket Sembako Masyarakat (100 Paket)', quantity: 100, unitPrice: 75000, total: 7500000 },
@@ -284,9 +284,9 @@ export const INITIAL_PROGRAMS: Program[] = [
     endDate: '2026-12-13',
     location: 'Villa Sekipan, Tawangmangu, Karanganyar',
     status: 'REVISION',
-    categories: ['ORGANIZATIONAL_DEVELOPMENT'],
+    categories: ['Organizational Development & Cadreization'],
     indobertTags: [
-      { label: 'Organizational Development & Cadreization', category: 'ORGANIZATIONAL_DEVELOPMENT', confidence: 0.98 },
+      { label: 'Organizational Development & Cadreization', category: 'Organizational Development & Cadreization', confidence: 0.98 },
     ],
     budgetItems: [
       { id: 'b-14', description: 'Sewa Villa & Fasilitas Outbound (2H1M)', quantity: 1, unitPrice: 3500000, total: 3500000 },
@@ -326,10 +326,10 @@ export const INITIAL_PROGRAMS: Program[] = [
     endDate: '2027-01-10',
     location: 'Pusdiklat Balai Diklat Karanganyar',
     status: 'BENDUM_REVIEW',
-    categories: ['ORGANIZATIONAL_DEVELOPMENT', 'EDUCATION_TRAINING_CAREER'],
+    categories: ['Organizational Development & Cadreization', 'Education, Training & Career'],
     indobertTags: [
-      { label: 'Organizational Development & Cadreization', category: 'ORGANIZATIONAL_DEVELOPMENT', confidence: 0.91 },
-      { label: 'Education, Training & Career', category: 'EDUCATION_TRAINING_CAREER', confidence: 0.87 },
+      { label: 'Organizational Development & Cadreization', category: 'Organizational Development & Cadreization', confidence: 0.91 },
+      { label: 'Education, Training & Career', category: 'Education, Training & Career', confidence: 0.87 },
     ],
     budgetItems: [
       { id: 'b-17', description: 'Paket Akomodasi & Konsumsi Pusdiklat 2H1M', quantity: 50, unitPrice: 150000, total: 7500000 },

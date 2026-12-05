@@ -7,6 +7,8 @@ import authRoutes from "./routes/authRoutes.js";
 import userRoutes from "./routes/userRoutes.js";
 import departmentRoutes from "./routes/departmentRoutes.js";
 import programRoutes from "./routes/programRoutes.js";
+import financeRoutes from "./routes/financeRoutes.js";
+import notificationRoutes from "./routes/notificationRoutes.js";
 
 const app = express();
 
@@ -17,6 +19,8 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/departments", departmentRoutes);
 app.use("/api/programs", programRoutes);
+app.use("/api/transactions", financeRoutes);
+app.use("/api/notifications", notificationRoutes);
 
 // Endpoint utama
 app.get("/", (req, res) => {
